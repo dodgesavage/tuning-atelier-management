@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Клієнтський портал | Тюнінг-ательє</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>Тюнінг-ательє «Custom Works»</h1>
+      <a href="admin.html" class="nav-link">Панель адміністратора →</a>
+    </div>
+    <p>Каталог доступних пакетів доопрацювань та оформлення заявок</p>
+  </header>
+
+  <!-- Блок системних помилок сервера -->
+  <div id="clientErrorBox" class="alert-error hidden"></div>
+
+  <!-- Блок каталогу пропозицій -->
+  <section class="panel-card">
+    <h2>Доступні пакети послуг</h2>
+    <div id="offersContainer" class="orders-grid">
+      <!-- Картки пропозицій завантажуються динамічно через GET -->
+    </div>
+  </section>
+
+  <!-- Форма запису клієнта -->
+  <section class="panel-card">
+    <h2>Запис автомобіля на обслуговування</h2>
+    <form id="requestForm" class="form-grid">
+      <div class="form-group">
+        <label for="carModel">Марка та модель авто:</label>
+        <input type="text" id="carModel" placeholder="напр. BMW M3 (E92)" required>
+      </div>
+      <div class="form-group">
+        <label for="licensePlate">Державний номер:</label>
+        <input type="text" id="licensePlate" placeholder="напр. AT 7788 KM" required>
+      </div>
+      <div class="form-group">
+        <label for="clientPhone">Контактний телефон:</label>
+        <input type="tel" id="clientPhone" placeholder="+380..." required>
+      </div>
+      <div class="form-group">
+        <label for="offerSelect">Оберіть пакет послуги:</label>
+        <select id="offerSelect" required>
+          <option value="">Завантаження списку...</option>
+        </select>
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1; margin-top: 6px;">
+        <button type="button" class="btn btn-primary" onclick="alert('Відправлення заявки буде реалізовано на Етапі 4')">Подати заявку на тюнінг</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Блок швидкої перевірки статусу -->
+  <section class="panel-card">
+    <h2>Перевірка стану виконання заявки</h2>
+    <div class="controls-section" style="margin-bottom: 0;">
+      <input type="text" id="checkPlateInput" placeholder="Введіть держномер вашого авто для перевірки...">
+      <button type="button" class="btn btn-secondary" onclick="alert('Пошук конкретної заявки буде підключено на Етапі 4')">Перевірити статус</button>
+    </div>
+  </section>
+
+  <script src="js/api.js"></script>
+  <script src="js/client.js"></script>
+</body>
+</html>

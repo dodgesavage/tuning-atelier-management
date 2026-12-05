@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель керування автосервісом | Адміністратор</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>Панель керування автосервісом</h1>
+      <a href="client.html" class="nav-link">← До клієнтської сторінки</a>
+    </div>
+    <p>Оперативний облік замовлень та контроль боксів (Журнал заявок)</p>
+  </header>
+
+  <!-- Блок системних помилок сервера -->
+  <div id="adminErrorBox" class="alert-error hidden"></div>
+
+  <!-- Панель фільтрів та живого пошуку (ІІІ рівень) -->
+  <section class="controls-section">
+    <input type="text" id="searchInput" placeholder="Пошук за номером авто чи моделлю...">
+    <select id="statusFilter">
+      <option value="all">Усі статуси</option>
+      <option value="pending">Очікує</option>
+      <option value="in_progress">У роботі</option>
+      <option value="completed">Виконано</option>
+    </select>
+    <button type="button" id="btnRefresh" class="btn btn-secondary">Оновити дані</button>
+  </section>
+
+  <!-- Сітка заявок -->
+  <main id="requestsGrid" class="orders-grid">
+    <!-- Картки заявок завантажуються динамічно через GET -->
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

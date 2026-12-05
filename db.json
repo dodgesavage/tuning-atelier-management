@@ -1,0 +1,49 @@
+{
+  "offers": [
+    {
+      "id": "1",
+      "title": "ECU Tuning (Stage 1)",
+      "category": "Двигун та електроніка",
+      "price": 12000,
+      "description": "Програмне калібрування блоку керування для оптимізації потужності та крутного моменту."
+    },
+    {
+      "id": "2",
+      "title": "Custom Exhaust System",
+      "category": "Вихлопна система",
+      "price": 25000,
+      "description": "Виготовлення прямоточного вихлопу з нержавіючої сталі та регульованими заслінками."
+    },
+    {
+      "id": "3",
+      "title": "Спортивна підвіска (Coilovers)",
+      "category": "Підвіска",
+      "price": 18000,
+      "description": "Встановлення регульованих гвинтових амортизаторів із налаштуванням кліренсу."
+    }
+  ],
+  "requests": [
+    {
+      "id": "101",
+      "carModel": "BMW M3 (E92)",
+      "licensePlate": "AT 7788 KM",
+      "clientPhone": "+380501112233",
+      "serviceTitle": "ECU Tuning (Stage 1)",
+      "boxNumber": 1,
+      "price": 12000,
+      "date": "2026-10-28",
+      "status": "in_progress"
+    },
+    {
+      "id": "102",
+      "carModel": "Audi S4 (B8)",
+      "licensePlate": "AT 1991 BC",
+      "clientPhone": "+380672224455",
+      "serviceTitle": "Custom Exhaust System",
+      "boxNumber": 2,
+      "price": 25000,
+      "date": "2026-10-29",
+      "status": "pending"
+    }
+  ]
+}
