@@ -40,10 +40,11 @@
       "licensePlate": "AT 1991 BC",
       "clientPhone": "+380672224455",
       "serviceTitle": "Custom Exhaust System",
-      "boxNumber": 2,
+      "boxNumber": 3,
       "price": 25000,
       "date": "2026-10-29",
-      "status": "pending"
+      "status": "completed"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

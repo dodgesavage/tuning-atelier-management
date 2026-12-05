@@ -15,10 +15,9 @@
     <p>Оперативний облік замовлень та контроль боксів (Журнал заявок)</p>
   </header>
 
-  <!-- Блок системних помилок сервера -->
   <div id="adminErrorBox" class="alert-error hidden"></div>
+  <div id="adminInfoBox" class="alert-info hidden"></div>
 
-  <!-- Панель фільтрів та живого пошуку (ІІІ рівень) -->
   <section class="controls-section">
     <input type="text" id="searchInput" placeholder="Пошук за номером авто чи моделлю...">
     <select id="statusFilter">
@@ -30,12 +29,10 @@
     <button type="button" id="btnRefresh" class="btn btn-secondary">Оновити дані</button>
   </section>
 
-  <!-- Сітка заявок -->
-  <main id="requestsGrid" class="orders-grid">
-    <!-- Картки заявок завантажуються динамічно через GET -->
-  </main>
+  <main id="requestsGrid" class="orders-grid"></main>
 
   <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>

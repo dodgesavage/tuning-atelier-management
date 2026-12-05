@@ -15,18 +15,14 @@
     <p>Каталог доступних пакетів доопрацювань та оформлення заявок</p>
   </header>
 
-  <!-- Блок системних помилок сервера -->
   <div id="clientErrorBox" class="alert-error hidden"></div>
+  <div id="clientSuccessBox" class="alert-info hidden"></div>
 
-  <!-- Блок каталогу пропозицій -->
   <section class="panel-card">
     <h2>Доступні пакети послуг</h2>
-    <div id="offersContainer" class="orders-grid">
-      <!-- Картки пропозицій завантажуються динамічно через GET -->
-    </div>
+    <div id="offersContainer" class="orders-grid"></div>
   </section>
 
-  <!-- Форма запису клієнта -->
   <section class="panel-card">
     <h2>Запис автомобіля на обслуговування</h2>
     <form id="requestForm" class="form-grid">
@@ -49,21 +45,22 @@
         </select>
       </div>
       <div class="form-group" style="grid-column: 1 / -1; margin-top: 6px;">
-        <button type="button" class="btn btn-primary" onclick="alert('Відправлення заявки буде реалізовано на Етапі 4')">Подати заявку на тюнінг</button>
+        <button type="submit" class="btn btn-primary">Подати заявку на тюнінг</button>
       </div>
     </form>
   </section>
 
-  <!-- Блок швидкої перевірки статусу -->
   <section class="panel-card">
     <h2>Перевірка стану виконання заявки</h2>
-    <div class="controls-section" style="margin-bottom: 0;">
-      <input type="text" id="checkPlateInput" placeholder="Введіть держномер вашого авто для перевірки...">
-      <button type="button" class="btn btn-secondary" onclick="alert('Пошук конкретної заявки буде підключено на Етапі 4')">Перевірити статус</button>
+    <div class="controls-section" style="margin-bottom: 16px;">
+      <input type="text" id="checkPlateInput" placeholder="Введіть держномер вашого авто (напр. AT 7788 KM)...">
+      <button type="button" id="btnCheckStatus" class="btn btn-secondary">Перевірити статус</button>
     </div>
+    <div id="statusResultContainer" class="orders-grid"></div>
   </section>
 
   <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
   <script src="js/client.js"></script>
 </body>
 </html>
