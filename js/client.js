@@ -82,7 +82,7 @@ requestForm.addEventListener('submit', async (event) => {
     serviceTitle: chosenOffer.title,
     boxNumber: null,
     price: chosenOffer.price,
-    date: new Date().toISOString().split('T')[0],
+    date: new Date().toLocaleDateString('uk-UA'),
     status: 'pending'
   };
 
