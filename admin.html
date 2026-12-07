@@ -30,6 +30,32 @@
   </section>
 
   <main id="requestsGrid" class="orders-grid"></main>
+  <section class="panel-card" style="margin-top: 28px;">
+    <h2>Керування пакетами послуг (Каталог тюнінг-ательє)</h2>
+    <form id="offerForm" class="form-grid" style="margin-bottom: 18px;">
+      <div class="form-group">
+        <label for="offerTitle">Назва пакету:</label>
+        <input type="text" id="offerTitle" placeholder="напр. Stage 2 + Downpipe" required>
+      </div>
+      <div class="form-group">
+        <label for="offerCategory">Категорія:</label>
+        <input type="text" id="offerCategory" placeholder="напр. Двигун та вихлоп" required>
+      </div>
+      <div class="form-group">
+        <label for="offerPrice">Вартість (грн):</label>
+        <input type="text" inputmode="numeric" id="offerPrice" placeholder="15000"
+          oninput="this.value = this.value.replace(/\D/g, '')" required>
+      </div>
+      <div class="form-group">
+        <label for="offerDescription">Короткий опис:</label>
+        <input type="text" id="offerDescription" placeholder="Опис робіт..." required>
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <button type="submit" class="btn btn-primary">Додати пакет послуги</button>
+      </div>
+    </form>
+    <div id="adminOffersGrid" class="orders-grid"></div>
+  </section>
 
   <script src="js/api.js"></script>
   <script src="js/state.js"></script>

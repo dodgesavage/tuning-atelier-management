@@ -22,43 +22,39 @@ class AutoserviceRepository {
     return await response.json();
   }
 
-  // POST: Створення нової заявки клієнтом
-  async createRequest(requestData) {
-    const response = await fetch(`${this.baseUrl}/requests`, {
+  // POST: Додавання нової пропозиції тюнінгу
+  async createOffer(offerData) {
+    const response = await fetch(`${this.baseUrl}/offers`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(requestData)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(offerData)
     });
     if (!response.ok) {
-      throw new Error(`Не вдалося створити заявку (${response.status})`);
+      throw new Error(`Не вдалося додати пропозицію (${response.status})`);
     }
     return await response.json();
   }
 
-  // PATCH: Оновлення статусу та номера боксу
-  async updateRequest(id, updatedFields) {
-    const response = await fetch(`${this.baseUrl}/requests/${id}`, {
+  // PATCH: Оновлення пропозиції
+  async updateOffer(id, updatedFields) {
+    const response = await fetch(`${this.baseUrl}/offers/${id}`, {
       method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updatedFields)
     });
     if (!response.ok) {
-      throw new Error(`Не вдалося оновити заявку (${response.status})`);
+      throw new Error(`Не вдалося оновити пропозицію (${response.status})`);
     }
     return await response.json();
   }
 
-  // DELETE: Видалення заявки
-  async deleteRequest(id) {
-    const response = await fetch(`${this.baseUrl}/requests/${id}`, {
+  // DELETE: Видалення пропозиції
+  async deleteOffer(id) {
+    const response = await fetch(`${this.baseUrl}/offers/${id}`, {
       method: 'DELETE'
     });
     if (!response.ok) {
-      throw new Error(`Не вдалося видалити заявку (${response.status})`);
+      throw new Error(`Не вдалося видалити пропозицію (${response.status})`);
     }
     return true;
   }
