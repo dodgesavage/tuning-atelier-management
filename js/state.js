@@ -9,7 +9,7 @@ class RequestState {
   getNextStatus() {
     return null;
   }
-  getActionButtonText() {
+  getActionText() {
     return null;
   }
 }
@@ -25,7 +25,7 @@ class PendingState extends RequestState {
   getNextStatus() {
     return 'in_progress';
   }
-  getActionButtonText() {
+  getActionText() {
     return 'Взяти в роботу';
   }
 }
@@ -41,7 +41,7 @@ class InProgressState extends RequestState {
   getNextStatus() {
     return 'completed';
   }
-  getActionButtonText() {
+  getActionText() {
     return 'Завершити роботи';
   }
 }
@@ -57,7 +57,7 @@ class CompletedState extends RequestState {
   getNextStatus() {
     return null;
   }
-  getActionButtonText() {
+  getActionText() {
     return null;
   }
 }
@@ -93,7 +93,7 @@ class RequestStateContext {
   }
 
   getActionText() {
-    return this.state.getActionButtonText();
+    return this.state.getActionText();
   }
 }
 

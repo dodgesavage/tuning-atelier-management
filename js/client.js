@@ -3,12 +3,18 @@ const offerSelect = document.getElementById('offerSelect');
 const clientErrorBox = document.getElementById('clientErrorBox');
 const clientSuccessBox = document.getElementById('clientSuccessBox');
 const requestForm = document.getElementById('requestForm');
+const clientPhoneInput = document.getElementById('clientPhone');
 
 const checkPlateInput = document.getElementById('checkPlateInput');
 const btnCheckStatus = document.getElementById('btnCheckStatus');
 const statusResultContainer = document.getElementById('statusResultContainer');
 
 let availableOffers = [];
+
+// Миттєве очищення поля телефону від літер і спецсимволів (максимум 10 цифр)
+clientPhoneInput.addEventListener('input', () => {
+  clientPhoneInput.value = clientPhoneInput.value.replace(/\D/g, '').slice(0, 10);
+});
 
 function showClientMessage(type, text) {
   clientErrorBox.classList.add('hidden');
@@ -55,17 +61,32 @@ async function loadClientOffers() {
   }
 }
 
-// Відправка нової заявки (POST /requests)
+// Відправка нової заявки (POST /requests) із валідацією полів
 requestForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const carModel = document.getElementById('carModel').value.trim();
   const licensePlate = document.getElementById('licensePlate').value.trim().toUpperCase();
-  const clientPhone = document.getElementById('clientPhone').value.trim();
+  const clientPhone = clientPhoneInput.value.trim();
   const selectedOfferId = offerSelect.value;
 
-  if (!carModel || !licensePlate || !clientPhone || !selectedOfferId) {
-    showClientMessage('error', 'Будь ласка, заповніть усі поля форми перед відправкою.');
+  if (carModel.length < 3) {
+    showClientMessage('error', 'Вкажіть коректну марку та модель авто (мінімум 3 символи).');
+    return;
+  }
+
+  if (licensePlate.length < 3 || licensePlate.length > 10) {
+    showClientMessage('error', 'Державний номер повинен містити від 3 до 10 символів.');
+    return;
+  }
+
+  if (!/^\d{10}$/.test(clientPhone)) {
+    showClientMessage('error', 'Номер телефону має містити рівно 10 цифр (наприклад: 0501234567).');
+    return;
+  }
+
+  if (!selectedOfferId) {
+    showClientMessage('error', 'Будь ласка, оберіть пакет послуги зі списку.');
     return;
   }
 

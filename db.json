@@ -27,7 +27,7 @@
       "id": "101",
       "carModel": "BMW M3 F30",
       "licensePlate": "AT7788KM",
-      "clientPhone": "+380501112233",
+      "clientPhone": "0501112233",
       "serviceTitle": "ECU Tuning (Stage 1)",
       "boxNumber": 1,
       "price": 12000,
@@ -38,34 +38,12 @@
       "id": "102",
       "carModel": "Audi S4 (B8)",
       "licensePlate": "AT1991BC",
-      "clientPhone": "+380672224455",
+      "clientPhone": "0672224455",
       "serviceTitle": "Custom Exhaust System",
       "boxNumber": 3,
       "price": 25000,
       "date": "2.10.2026",
       "status": "completed"
-    },
-    {
-      "carModel": "Skoda Octavia A7",
-      "licensePlate": "AT5678TR",
-      "clientPhone": "0594344323",
-      "serviceTitle": "Custom Exhaust System",
-      "boxNumber": 2,
-      "price": 25000,
-      "date": "29.10.2026",
-      "status": "in_progress",
-      "id": "EtI6t6SJY3I"
-    },
-    {
-      "carModel": "Dodge challenger",
-      "licensePlate": "REKS",
-      "clientPhone": "6788943033",
-      "serviceTitle": "ECU Tuning (Stage 1)",
-      "boxNumber": null,
-      "price": 12000,
-      "date": "05.12.2026",
-      "status": "pending",
-      "id": "moXIZrIXplI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
