@@ -42,8 +42,19 @@
       "serviceTitle": "Custom Exhaust System",
       "boxNumber": 3,
       "price": 25000,
-      "date": "2.10.2026",
+      "date": "02.10.2026",
       "status": "completed"
+    },
+    {
+      "id": "103",
+      "carModel": "Skoda Octavia A7 2.0 TDI",
+      "licensePlate": "AT5678TR",
+      "clientPhone": "0953737834",
+      "serviceTitle": "Спортивна підвіска (Coilovers)",
+      "boxNumber": null,
+      "price": 18000,
+      "date": "07.12.2026",
+      "status": "pending"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
